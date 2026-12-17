@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="../BookStoreApi.BLL/BookStoreApi.BLL.csproj" />
+  <Project Path="../BookStoreApi.DAL/BookStoreApi.DAL.csproj" />
+  <Project Path="BookStoreApi.csproj" />
+</Solution>
