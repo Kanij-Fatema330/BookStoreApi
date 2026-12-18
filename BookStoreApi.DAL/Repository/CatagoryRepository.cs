@@ -5,11 +5,11 @@ using Microsoft.EntityFrameworkCore;
 
 namespace BookStoreApi.DAL.repositories
 {
-    public class CategoryRepository : ICatagoryRepository
+    public class CatagoryRepository : ICatagoryRepository
     {
         private readonly AppDbContext _context;
 
-        public CategoryRepository(AppDbContext context)
+        public CatagoryRepository(AppDbContext context)
         {
             _context = context;
         }
