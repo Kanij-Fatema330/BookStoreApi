@@ -3,13 +3,13 @@ using BookStoreApi.DAL.Model;
 using BookStoreApi.DAL.Repository;
 using Microsoft.EntityFrameworkCore;
 
-namespace BookStoreApi.DAL.repositories
+namespace BookStoreApi.DAL.Repository
 {
-    public class CategoryRepository : ICatagoryRepository
+    public class CatagoryRepository : ICatagoryRepository
     {
         private readonly AppDbContext _context;
 
-        public CategoryRepository(AppDbContext context)
+        public CatagoryRepository(AppDbContext context)
         {
             _context = context;
         }
