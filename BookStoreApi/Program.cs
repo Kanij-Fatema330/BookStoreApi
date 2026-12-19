@@ -1,7 +1,6 @@
 using BookStoreApi.BLL.Mapping;
 using BookStoreApi.BLL.Service;
 using BookStoreApi.DAL.EF;
-using BookStoreApi.DAL.repositories;
 using BookStoreApi.DAL.Repository;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;

@@ -3,7 +3,7 @@ using BookStoreApi.DAL.Model;
 using BookStoreApi.DAL.Repository;
 using Microsoft.EntityFrameworkCore;
 
-namespace BookStoreApi.DAL.repositories
+namespace BookStoreApi.DAL.Repository
 {
     public class CatagoryRepository : ICatagoryRepository
     {

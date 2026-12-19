@@ -1,7 +1,6 @@
 ﻿using AutoMapper;
 using BookStoreApi.BLL.DTO;
 using BookStoreApi.DAL.Model;
-using BookStoreApi.DAL.repositories;
 using BookStoreApi.DAL.Repository;
 
 namespace BookStoreApi.BLL.Service
