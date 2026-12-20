@@ -6,7 +6,7 @@ using System.Text;
 
 namespace BookStoreApi.DAL.EF
 {
-    public class AppDbContext:DbContext
+    public class AppDbContext : DbContext
     {
         public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
 
@@ -16,9 +16,16 @@ namespace BookStoreApi.DAL.EF
         public DbSet<AuditLog> AuditLogs { get; set; }
 
         // ===== MANAGER: add your DbSets below =====
-
+        public DbSet<Book> Books { get; set; }
+        public DbSet<Supplier> Suppliers { get; set; }
+        public DbSet<PurchaseOrder> PurchaseOrders { get; set; }
+        public DbSet<PurchaseOrderItem> PurchaseOrderItems { get; set; }
+        public DbSet<StockMovement> StockMovements { get; set; }
 
         // ===== SALES EXECUTIVE: add your DbSets below =====
+        public DbSet<Customer> Customers { get; set; }
+        public DbSet<Sale> Sales { get; set; }
+        public DbSet<SaleItem> SaleItems { get; set; }
 
     }
 }

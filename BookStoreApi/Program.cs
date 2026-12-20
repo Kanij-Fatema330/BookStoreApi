@@ -50,16 +50,46 @@ builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<ICategoryService, CategoryService>();
 
 // ===== MANAGER registrations go here =====
+builder.Services.AddScoped<IBookRepository, BookRepository>();
+builder.Services.AddScoped<ISupplierRepository, SupplierRepository>();
+builder.Services.AddScoped<IPurchaseOrderRepository, PurchaseOrderRepository>();
+builder.Services.AddScoped<IStockMovementRepository, StockMovementRepository>();
+
+builder.Services.AddScoped<IStockService, StockService>();
+builder.Services.AddScoped<IBookService, BookService>();
+builder.Services.AddScoped<ISupplierService, SupplierService>();
+builder.Services.AddScoped<IPurchaseOrderService, PurchaseOrderService>();
+builder.Services.AddScoped<IReportService, ReportService>();
 
 // ===== SALES registrations go here =====
+builder.Services.AddScoped<ICustomerRepository, CustomerRepository>();
+builder.Services.AddScoped<ISaleRepository, SaleRepository>();
+
+builder.Services.AddScoped<ICustomerService, CustomerService>();
+builder.Services.AddScoped<ISaleService, SaleService>();
 
 var app = builder.Build();
 
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    await db.Database.MigrateAsync();   // database auto update
     await DbSeeder.SeedAsync(db);
 }
+
+// Business rule bhonge gele (BusinessException) clear message soho 400 / 403 dibe
+app.Use(async (context, next) =>
+{
+    try
+    {
+        await next();
+    }
+    catch (BusinessException ex)
+    {
+        context.Response.StatusCode = ex.StatusCode;
+        await context.Response.WriteAsJsonAsync(new { message = ex.Message });
+    }
+});
 
 app.UseSwagger();
 app.UseSwaggerUI();
